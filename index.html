@@ -2,1153 +2,1023 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
   <title>Blackouts with FK — Summer Theatre Camp</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cream: #fefbf6;
-      --peach: #ffecd9;
-      --coral: #ff6b6b;
-      --coral-soft: #ff8e8e;
-      --teal: #4ecdc4;
-      --teal-deep: #2db8ae;
-      --gold: #f7c948;
-      --lavender: #a78bfa;
-      --mint: #86efac;
-      --sky: #7dd3fc;
-      --rose: #fb7185;
-      --white-glass: rgba(255, 255, 255, 0.65);
-      --white-glass-strong: rgba(255, 255, 255, 0.85);
-      --border-glass: rgba(255, 255, 255, 0.5);
-      --text: #2d2a36;
-      --text-soft: #5a5568;
-      --shadow-color: rgba(45, 42, 54, 0.08);
-      --shadow-color-2: rgba(45, 42, 54, 0.12);
+      --bg-1: #070b16;
+      --bg-2: #121a2f;
+      --bg-3: #1f2c4f;
+      --text: #ecf2ff;
+      --text-soft: #c9d7f7;
+      --text-muted: #a5b5da;
+      --card: rgba(255, 255, 255, 0.11);
+      --card-strong: rgba(255, 255, 255, 0.16);
+      --border: rgba(255, 255, 255, 0.28);
+      --accent-1: #4ecdc4;
+      --accent-2: #a78bfa;
+      --accent-3: #ff6b6b;
+      --accent-4: #f7c948;
+      --shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 30px rgba(0, 0, 0, 0.25);
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.2);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --blur: 18px;
+      --container: 1120px;
+      --tap: 46px;
     }
 
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
-      font-family: 'Outfit', sans-serif;
-      background: linear-gradient(165deg, #fefbf6 0%, #fff5eb 25%, #fce7f3 50%, #e0f2fe 75%, #fef3c7 100%);
-      background-attachment: fixed;
+      font-family: "Outfit", sans-serif;
       color: var(--text);
+      background:
+        radial-gradient(1200px 700px at -10% -20%, rgba(78, 205, 196, 0.22) 0%, rgba(78, 205, 196, 0) 55%),
+        radial-gradient(900px 600px at 110% 10%, rgba(167, 139, 250, 0.22) 0%, rgba(167, 139, 250, 0) 60%),
+        radial-gradient(1000px 700px at 50% 120%, rgba(255, 107, 107, 0.18) 0%, rgba(255, 107, 107, 0) 60%),
+        linear-gradient(130deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    .page-wrap {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Hero with theatre image */
-    .hero {
-      position: relative;
-      min-height: 85vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 4rem 1.5rem 5rem;
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      position: absolute;
+    .grain {
+      pointer-events: none;
+      position: fixed;
       inset: 0;
-      background: url('https://images.unsplash.com/photo-1503095396549-807759245b35?w=1920&q=80') center/cover no-repeat;
-      z-index: 0;
-    }
-
-    .hero-bg::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      /* Solid, even overlay so text always has a clear surface — easy on the eyes */
-      background: linear-gradient(180deg, rgba(255,252,248,0.97) 0%, rgba(255,250,245,0.98) 50%, rgba(255,252,248,0.97) 100%);
       z-index: 1;
+      opacity: 0.2;
+      background-image: radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px);
+      background-size: 3px 3px;
+      mix-blend-mode: soft-light;
     }
 
-    .hero-content {
+    .page {
       position: relative;
       z-index: 2;
-      max-width: 720px;
-      padding: 2rem 1.75rem;
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 24px 48px rgba(45, 42, 54, 0.08);
-      animation: heroIn 1s ease-out;
-    }
-
-    @keyframes heroIn {
-      from { opacity: 0; transform: translateY(24px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .hero .tag {
-      display: inline-block;
-      font-size: 0.8rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: #c0392b;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-      padding: 0.4rem 1rem;
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 100px;
-      border: 1px solid rgba(192, 57, 43, 0.2);
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-      animation: heroIn 0.8s ease-out 0.15s both;
-    }
-
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 8vw, 4.5rem);
-      font-weight: 700;
-      color: #1a1a2e;
-      line-height: 1.15;
-      margin-bottom: 0.5rem;
-      animation: heroIn 0.8s ease-out 0.25s both;
-    }
-
-    .hero h1 span {
-      color: #0d5c5a;
-      -webkit-text-fill-color: #0d5c5a;
-    }
-
-    .hero .sub {
-      font-size: 1.25rem;
-      color: #2d2a36;
-      font-weight: 600;
-      margin-bottom: 1.5rem;
-      animation: heroIn 0.8s ease-out 0.35s both;
-    }
-
-    .hero .intro {
-      font-size: 1.05rem;
-      line-height: 1.75;
-      color: #3d3a47;
-      animation: heroIn 0.8s ease-out 0.45s both;
-    }
-
-    .hero .intro strong {
-      color: #c0392b;
-    }
-
-    /* Schedule strip — now below end goal, inside container */
-    .schedule-strip {
-      margin-top: 2.5rem;
-      margin-bottom: 0;
-    }
-
-    .schedule-glass {
-      background: var(--white-glass);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-radius: 24px;
-      border: 1px solid var(--border-glass);
-      padding: 1.75rem 2rem;
-      box-shadow: 0 20px 60px var(--shadow-color-2), 0 0 0 1px rgba(255,255,255,0.5) inset;
-      animation: cardIn 0.7s ease-out 0.3s both;
-    }
-
-    .schedule-glass h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .schedule-glass h2::before {
-      content: '📅';
-    }
-
-    .schedule-meta {
-      font-size: 0.95rem;
-      color: var(--text-soft);
-      margin-bottom: 1.25rem;
-    }
-
-    .schedule-meta strong {
-      color: var(--teal-deep);
-    }
-
-    .week-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .week-tabs-wrap {
-      margin-bottom: 1rem;
-    }
-
-    .week-tab {
-      padding: 0.5rem 1rem;
-      border-radius: 12px;
-      border: 1px solid rgba(78, 205, 196, 0.4);
-      background: rgba(255,255,255,0.6);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .week-tab:hover, .week-tab.active {
-      background: var(--teal);
-      color: white;
-      border-color: var(--teal);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(78, 205, 196, 0.35);
-    }
-
-    .week-content {
-      display: none;
-      animation: fadeIn 0.4s ease;
-    }
-
-    .week-content.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .day-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-
-    .day-card {
-      background: rgba(255,255,255,0.7);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 16px;
-      padding: 1.25rem;
-      border: 1px solid var(--border-glass);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .day-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px var(--shadow-color-2);
-    }
-
-    .day-card.sat { border-left: 4px solid var(--coral); }
-    .day-card.sun { border-left: 4px solid var(--lavender); }
-
-    .day-card h4 {
-      font-size: 1rem;
-      color: var(--text);
-      margin-bottom: 0.35rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .day-card .duration {
-      font-size: 0.8rem;
-      color: var(--teal-deep);
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    .day-card ul {
-      padding-left: 1rem;
-      font-size: 0.9rem;
-      color: var(--text-soft);
-      line-height: 1.6;
-    }
-
-    .day-card li { margin-top: 0.2rem; }
-
-    .container {
-      max-width: 920px;
+      width: min(var(--container), 94vw);
       margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
+      padding-bottom: 3.2rem;
     }
 
-    .section-label {
-      font-size: 0.8rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--lavender);
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.75rem, 4vw, 2.25rem);
-      color: var(--text);
-      margin-bottom: 1.5rem;
-    }
-
-    /* Glass phase cards */
-    .phases {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .phase {
-      background: var(--white-glass);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-radius: 20px;
-      border: 1px solid var(--border-glass);
-      overflow: hidden;
-      box-shadow: 0 8px 32px var(--shadow-color), 0 0 0 1px rgba(255,255,255,0.6) inset;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-      animation: cardIn 0.6s ease-out both;
-      position: relative;
-    }
-
-    .phase:nth-child(1) { animation-delay: 0.05s; }
-    .phase:nth-child(2) { animation-delay: 0.1s; }
-    .phase:nth-child(3) { animation-delay: 0.15s; }
-    .phase:nth-child(4) { animation-delay: 0.2s; }
-    .phase:nth-child(5) { animation-delay: 0.25s; }
-    .phase:nth-child(6) { animation-delay: 0.3s; }
-
-    @keyframes cardIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .phase:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 48px var(--shadow-color-2), 0 0 0 1px rgba(255,255,255,0.7) inset;
-    }
-
-    .phase::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
-      transition: left 0.7s ease;
+    .bg-orb {
+      position: fixed;
+      z-index: 0;
+      border-radius: 999px;
+      filter: blur(62px);
+      opacity: 0.55;
       pointer-events: none;
+      animation: drift 18s ease-in-out infinite;
     }
 
-    .phase:hover::before {
-      left: 100%;
+    .orb-a {
+      width: 320px;
+      height: 320px;
+      top: -80px;
+      left: -40px;
+      background: rgba(78, 205, 196, 0.5);
     }
 
-    .phase-header {
+    .orb-b {
+      width: 400px;
+      height: 400px;
+      right: -120px;
+      top: 130px;
+      background: rgba(167, 139, 250, 0.42);
+      animation-delay: 1.6s;
+    }
+
+    .orb-c {
+      width: 360px;
+      height: 360px;
+      left: 25%;
+      bottom: -110px;
+      background: rgba(255, 107, 107, 0.3);
+      animation-delay: 2.7s;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      33% { transform: translate3d(16px, -18px, 0) scale(1.06); }
+      66% { transform: translate3d(-14px, 15px, 0) scale(0.95); }
+    }
+
+    .glass {
+      background: linear-gradient(140deg, var(--card-strong), var(--card));
+      border: 1px solid var(--border);
+      backdrop-filter: blur(var(--blur)) saturate(1.6);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(1.6);
+      box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .tilt {
+      transform-style: preserve-3d;
+      transition: transform .2s ease, box-shadow .3s ease;
+    }
+
+    .tilt:hover {
+      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .nav {
+      position: sticky;
+      top: 14px;
+      z-index: 8;
+      margin-top: 14px;
+      border-radius: 999px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding: 1.35rem 1.75rem;
-      cursor: pointer;
-      user-select: none;
-      background: none;
-      border: none;
-      width: 100%;
-      text-align: left;
-      color: inherit;
-      font: inherit;
+      gap: 10px;
+      animation: slideDown .8s ease both;
     }
 
-    .phase-header:focus {
-      outline: 2px solid var(--teal);
-      outline-offset: 2px;
+    @keyframes slideDown {
+      from { transform: translateY(-22px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
-    .phase-num {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      flex-shrink: 0;
-      color: white;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
-    }
-
-    .phase:nth-child(1) .phase-num { background: linear-gradient(135deg, var(--coral), var(--coral-soft)); }
-    .phase:nth-child(2) .phase-num { background: linear-gradient(135deg, var(--teal), var(--teal-deep)); }
-    .phase:nth-child(3) .phase-num { background: linear-gradient(135deg, var(--lavender), #c4b5fd); }
-    .phase:nth-child(4) .phase-num { background: linear-gradient(135deg, var(--gold), #fcd34d); }
-    .phase:nth-child(5) .phase-num { background: linear-gradient(135deg, var(--sky), #38bdf8); }
-    .phase:nth-child(6) .phase-num { background: linear-gradient(135deg, var(--rose), #f472b6); }
-
-    .phase-title-wrap { flex: 1; }
-
-    .phase-title {
-      font-size: 1.2rem;
+    .brand {
       font-weight: 700;
+      letter-spacing: .03em;
+      font-size: clamp(.85rem, 1.8vw, 1rem);
       color: var(--text);
     }
 
-    .phase-summary {
-      font-size: 0.95rem;
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      min-height: var(--tap);
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: .88rem;
+      background: rgba(255,255,255,.08);
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .pill:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.16);
+    }
+
+    .hero {
+      margin-top: 1.15rem;
+      border-radius: var(--radius-xl);
+      padding: clamp(1.2rem, 4vw, 2.4rem);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -30% -20% auto -20%;
+      height: 70%;
+      background: radial-gradient(circle, rgba(255,255,255,.27), rgba(255,255,255,0) 65%);
+      animation: pulseGlow 5.5s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: .65; }
+      50% { transform: scale(1.12); opacity: .95; }
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 1.1rem;
+      grid-template-columns: 1.4fr .9fr;
+      align-items: stretch;
+    }
+
+    .hero-left h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 5.8vw, 4.4rem);
+      line-height: 1.03;
+      margin-bottom: .5rem;
+      text-wrap: balance;
+      animation: popIn .8s ease .1s both;
+    }
+
+    .hero-left h1 span {
+      background: linear-gradient(90deg, var(--accent-1), #84c6ff, var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      font-size: .74rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      margin-bottom: .8rem;
+      font-weight: 700;
+      color: #fef6f6;
+      background: linear-gradient(90deg, rgba(255,107,107,.3), rgba(167,139,250,.28));
+      border: 1px solid rgba(255,255,255,.35);
+      animation: popIn .8s ease both;
+    }
+
+    @keyframes popIn {
+      from { transform: translateY(16px) scale(.97); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .hero-sub {
       color: var(--text-soft);
-      margin-top: 0.3rem;
+      font-size: clamp(1rem, 2.1vw, 1.15rem);
+      line-height: 1.65;
+      max-width: 56ch;
+      animation: popIn .9s ease .18s both;
+    }
+
+    .hero-date {
+      margin-top: .95rem;
+      display: inline-block;
+      font-weight: 800;
+      color: #fff;
+      font-size: clamp(.94rem, 2vw, 1.02rem);
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(78,205,196,.26), rgba(167,139,250,.3));
+      border: 1px solid rgba(255,255,255,.3);
+      animation: popIn .95s ease .26s both;
+    }
+
+    .hero-partner {
+      margin-top: .9rem;
+      color: var(--text-muted);
+      font-size: .94rem;
+      animation: popIn .95s ease .34s both;
+    }
+
+    .hero-partner a {
+      color: #bff5ff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-right {
+      display: grid;
+      gap: .85rem;
+      align-content: start;
+    }
+
+    .stat-card {
+      border-radius: var(--radius-md);
+      padding: .95rem;
+      min-height: 110px;
+      display: grid;
+      align-content: center;
+      gap: 3px;
+      animation: floatUp .9s ease both;
+    }
+
+    .stat-card:nth-child(1) { animation-delay: .2s; }
+    .stat-card:nth-child(2) { animation-delay: .3s; }
+    .stat-card:nth-child(3) { animation-delay: .4s; }
+
+    @keyframes floatUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #fff;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: .85rem;
+      letter-spacing: .03em;
+    }
+
+    .section {
+      margin-top: 1.15rem;
+      border-radius: var(--radius-xl);
+      padding: clamp(1rem, 3vw, 1.45rem);
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.35rem, 3.4vw, 2rem);
+      margin-bottom: .95rem;
+      color: #fff;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: .8rem;
+      font-size: .95rem;
+    }
+
+    .trainer-wrap {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .trainer-image {
+      width: 96px;
+      height: 96px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,.32);
+      box-shadow: var(--shadow-sm);
+      filter: saturate(.9) contrast(1.08) brightness(1.03);
+    }
+
+    .trainer-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .trainer-text {
+      color: var(--text-soft);
+      font-size: .94rem;
+      line-height: 1.55;
+    }
+
+    .phase-grid {
+      display: grid;
+      gap: .9rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .phase-card {
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      position: relative;
+      overflow: hidden;
+      min-height: 176px;
+    }
+
+    .phase-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(130deg, rgba(255,255,255,.18), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    .phase-id {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: .86rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: .55rem;
+      background: linear-gradient(135deg, var(--accent-3), var(--accent-2));
+      box-shadow: var(--shadow-sm);
+    }
+
+    .phase-card h3 {
+      font-size: 1.03rem;
+      margin-bottom: .35rem;
+      color: #fff;
+    }
+
+    .phase-card p,
+    .phase-card li {
+      color: var(--text-soft);
+      font-size: .9rem;
       line-height: 1.5;
     }
 
-    .phase-toggle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(78, 205, 196, 0.2);
-      color: var(--teal-deep);
-      border: 1px solid rgba(78, 205, 196, 0.35);
+    .phase-card ul {
+      margin-top: .45rem;
+      padding-left: 1.05rem;
+      display: grid;
+      gap: .25rem;
+    }
+
+    .schedule-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: .7rem;
+    }
+
+    .disclaimers {
+      display: grid;
+      gap: .5rem;
+      margin-top: .75rem;
+      margin-bottom: .95rem;
+    }
+
+    .note {
+      border-radius: 12px;
+      border: 1px solid rgba(247, 201, 72, .5);
+      background: rgba(247, 201, 72, .12);
+      color: #ffefbe;
+      padding: .65rem .8rem;
+      font-size: .84rem;
+      line-height: 1.45;
+    }
+
+    .tabs {
+      display: flex;
+      gap: .45rem;
+      overflow-x: auto;
+      padding-bottom: .4rem;
+      scrollbar-width: thin;
+      margin-bottom: .8rem;
+    }
+
+    .tab-btn {
+      min-width: var(--tap);
+      min-height: var(--tap);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: .86rem;
+      padding: 0 12px;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .tab-btn:hover { transform: translateY(-2px); }
+    .tab-btn.active {
+      background: linear-gradient(120deg, rgba(78,205,196,.45), rgba(167,139,250,.45));
+      border-color: rgba(255,255,255,.45);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .week-panel {
+      display: none;
+      animation: panelIn .4s ease both;
+    }
+
+    .week-panel.active { display: block; }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .week-title {
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: .6rem;
+      font-size: .98rem;
+    }
+
+    .days {
+      display: grid;
+      gap: .8rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .day {
+      border-radius: var(--radius-md);
+      padding: .95rem;
+      min-height: 190px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .day::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(255,255,255,.15), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    .day h4 {
+      color: #fff;
+      font-size: .95rem;
+      margin-bottom: .12rem;
+    }
+
+    .duration {
+      color: #bfeff3;
+      font-size: .78rem;
+      font-weight: 700;
+      margin-bottom: .42rem;
+    }
+
+    .day ul {
+      padding-left: 1rem;
+      display: grid;
+      gap: .2rem;
+    }
+
+    .day li {
+      color: var(--text-soft);
+      font-size: .85rem;
+      line-height: 1.43;
+    }
+
+    .day strong { color: #fff; }
+
+    .contact-grid {
+      display: grid;
+      gap: .6rem;
+    }
+
+    .contact-line {
+      color: var(--text-soft);
+      font-size: .95rem;
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.35s ease;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .phase-toggle svg {
-      width: 22px;
-      height: 22px;
-      transition: transform 0.35s ease;
-    }
-
-    .phase.open .phase-toggle {
-      background: var(--teal);
-      color: white;
-      border-color: var(--teal);
-    }
-
-    .phase.open .phase-toggle svg {
-      transform: rotate(180deg);
-    }
-
-    .phase-detail {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .phase-detail-inner {
-      padding: 0 1.75rem 1.75rem;
-      border-top: 1px solid rgba(255,255,255,0.6);
-      margin: 0 1rem 1rem;
-      background: rgba(255,255,255,0.4);
-      backdrop-filter: blur(12px);
-      border-radius: 16px;
-    }
-
-    .phase-detail-inner > * + * { margin-top: 0.85rem; }
-
-    .phase-detail h4 {
-      font-size: 1rem;
-      color: var(--teal-deep);
+    .contact-line a {
+      color: #bff5ff;
+      text-decoration: none;
       font-weight: 700;
-      margin-top: 0.85rem;
     }
 
-    .phase-detail h4:first-child { margin-top: 0.5rem; }
-
-    .phase-detail p, .phase-detail li {
-      font-size: 0.95rem;
-      line-height: 1.7;
-      color: var(--text-soft);
+    .contact-line a:hover {
+      text-decoration: underline;
     }
 
-    .phase-detail ul { padding-left: 1.2rem; margin-top: 0.3rem; }
-    .phase-detail li { margin-top: 0.2rem; }
-
-    .phase-detail .tip {
-      background: linear-gradient(135deg, rgba(247, 201, 72, 0.2), rgba(254, 236, 200, 0.4));
-      border-left: 4px solid var(--gold);
-      padding: 0.75rem 1rem;
-      border-radius: 0 12px 12px 0;
-      font-size: 0.95rem;
-      margin-top: 0.75rem;
-      color: var(--text);
-    }
-
-    .phase-detail .layman {
-      font-style: italic;
-      color: var(--text-soft);
-    }
-
-    /* Image section */
-    .theatre-img-section {
-      margin: 3rem 0;
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 24px 64px var(--shadow-color-2);
-      animation: cardIn 0.7s ease-out both;
-    }
-
-    .theatre-img-section img {
-      width: 100%;
-      height: 320px;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* End goal glass */
-    .end-goal {
+    .footer {
+      margin-top: 1rem;
       text-align: center;
-      margin-top: 3rem;
-      padding: 2.5rem 2rem;
-      background: var(--white-glass);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-radius: 24px;
-      border: 1px solid var(--border-glass);
-      box-shadow: 0 20px 60px var(--shadow-color-2), 0 0 0 1px rgba(255,255,255,0.5) inset;
-      animation: cardIn 0.7s ease-out 0.35s both;
+      color: var(--text-muted);
+      font-size: .85rem;
     }
 
-    .end-goal h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.75rem;
-      background: linear-gradient(120deg, var(--coral), var(--lavender));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 0.75rem;
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .8s ease, transform .8s ease;
     }
 
-    .end-goal p {
-      color: var(--text-soft);
-      max-width: 560px;
-      margin: 0 auto;
-      line-height: 1.7;
-      font-size: 1.05rem;
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .footer-note {
-      text-align: center;
-      margin-top: 2.5rem;
-      font-size: 0.9rem;
-      color: var(--text-soft);
-      opacity: 0.9;
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .phase-grid { grid-template-columns: 1fr; }
+      .days { grid-template-columns: 1fr; }
     }
 
-    /* Floating orbs */
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(60px);
-      opacity: 0.5;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .orb-1 { width: 400px; height: 400px; background: var(--peach); top: -100px; right: -100px; animation: float 18s ease-in-out infinite; }
-    .orb-2 { width: 300px; height: 300px; background: var(--lavender); bottom: 10%; left: -80px; animation: float 22s ease-in-out infinite reverse; }
-    .orb-3 { width: 250px; height: 250px; background: var(--mint); bottom: -50px; right: 15%; animation: float 15s ease-in-out infinite 2s; }
-
-    @keyframes float {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(20px, -30px) scale(1.05); }
-      66% { transform: translate(-15px, 20px) scale(0.95); }
-    }
-
-    /* Mobile: schedule and layout */
-    @media (max-width: 768px) {
-      .schedule-glass {
-        padding: 1.25rem 1rem;
-        border-radius: 20px;
+    @media (max-width: 620px) {
+      .page { width: 94vw; }
+      .nav { top: 8px; }
+      .hero {
+        margin-top: .7rem;
+        padding: 1rem;
       }
-
-      .schedule-glass h2 {
-        font-size: 1.35rem;
-      }
-
-      .schedule-meta {
-        font-size: 0.9rem;
-        margin-bottom: 1rem;
-      }
-
-      .week-tabs-wrap {
-        margin-left: -0.5rem;
-        margin-right: -0.5rem;
-        margin-bottom: 1rem;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
-      }
-
-      .week-tabs {
-        flex-wrap: nowrap;
-        gap: 0.4rem;
-        padding: 0.25rem 0.5rem;
-        min-width: max-content;
-        justify-content: flex-start;
-      }
-
-      .week-tab {
-        min-width: 2.75rem;
-        min-height: 2.75rem;
-        padding: 0.4rem 0.65rem;
-        font-size: 0.85rem;
-        flex-shrink: 0;
-        border-radius: 10px;
-        touch-action: manipulation;
-      }
-
-      .day-cards {
-        grid-template-columns: 1fr;
-        gap: 0.85rem;
-      }
-
-      .day-card {
-        padding: 1rem 1rem;
-        border-radius: 14px;
-        font-size: 1rem;
-      }
-
-      .day-card h4 {
-        font-size: 1rem;
-        margin-bottom: 0.25rem;
-      }
-
-      .day-card .duration {
-        font-size: 0.8rem;
-        margin-bottom: 0.4rem;
-      }
-
-      .day-card ul {
-        font-size: 0.9375rem;
-        line-height: 1.55;
-        padding-left: 1.1rem;
-      }
-
-      .day-card li {
-        margin-top: 0.3rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .schedule-glass {
-        padding: 1rem 0.85rem;
-      }
-
-      .hero-content {
-        padding: 1.5rem 1rem;
-      }
-
-      .schedule-glass h2 {
-        font-size: 1.2rem;
-      }
-
-      .week-tab {
-        min-width: 2.5rem;
-        min-height: 2.5rem;
-        padding: 0.35rem 0.5rem;
-        font-size: 0.8rem;
-      }
-
-      .day-card {
-        padding: 0.9rem 0.9rem;
-      }
+      .hero-sub { font-size: .95rem; }
+      .hero-date { font-size: .9rem; }
+      .trainer-wrap { grid-template-columns: 1fr; text-align: left; }
+      .trainer-image { width: 86px; height: 86px; border-radius: 14px; }
+      .section { padding: .92rem; border-radius: 18px; }
+      .tab-btn { min-width: 44px; min-height: 44px; }
     }
   </style>
 </head>
 <body>
-  <div class="orb orb-1" aria-hidden="true"></div>
-  <div class="orb orb-2" aria-hidden="true"></div>
-  <div class="orb orb-3" aria-hidden="true"></div>
+  <div class="bg-orb orb-a" aria-hidden="true"></div>
+  <div class="bg-orb orb-b" aria-hidden="true"></div>
+  <div class="bg-orb orb-c" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <div class="page-wrap">
-    <header class="hero">
-      <div class="hero-bg"></div>
-      <div class="hero-content">
-        <p class="tag">Summer Camp · Theatre Wizard Edition</p>
-        <h1>Blackouts <span>with FK</span></h1>
-        <p class="sub">From first day to final bow — your stage journey</p>
-        <p class="intro">
-          When the lights go down (that’s a <strong>blackout</strong>!), then come back up—it’s <em>your</em> show.
-          Ten weekends, two hours each day. Simple words, big fun. By the end, you’re on stage for real.
-        </p>
+  <main class="page">
+    <nav class="nav glass tilt">
+      <div class="brand">BLACKOUTS WITH FK</div>
+      <div class="nav-actions">
+        <a class="pill" href="#schedule">Schedule</a>
+        <a class="pill" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero glass tilt reveal">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-kicker">Summer Camp · Theatre Wizard Edition</div>
+          <h1>Blackouts <span>with FK</span></h1>
+          <p class="hero-sub">
+            When the lights go down (that is a <strong>blackout</strong>), then come back up, it is your show.
+            Seven weekends, two hours each day. Simple words, big fun. By the end, you are on stage for real.
+          </p>
+          <div class="hero-date">4th April to 31st May 2026. Limited seats.</div>
+          <div class="hero-partner">
+            In partnership with
+            <a href="https://www.bodhcareer.com/" target="_blank" rel="noopener noreferrer">Bodh Career &amp; Coaching</a>
+            @NIBM, Pune.
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <article class="stat-card glass tilt">
+            <div class="stat-value">7 Weeks</div>
+            <div class="stat-label">14 days · weekend batch</div>
+          </article>
+          <article class="stat-card glass tilt">
+            <div class="stat-value">2 hrs/day</div>
+            <div class="stat-label">focused stage practice</div>
+          </article>
+          <article class="stat-card glass tilt">
+            <div class="stat-value">Showcase</div>
+            <div class="stat-label">performance for parents</div>
+          </article>
+        </aside>
       </div>
     </header>
 
-    <div class="container">
-      <section class="theatre-img-section">
-        <img src="https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=1200&q=80" alt="Theatre stage with lights">
-      </section>
+    <section class="section glass tilt reveal">
+      <div class="trainer-wrap">
+        <img class="trainer-image" src="FK.jpeg" alt="Fakhruddin Khambaty" width="96" height="96" loading="lazy">
+        <div>
+          <p class="section-sub">Trainer spotlight</p>
+          <h2 class="trainer-name">Fakhruddin Khambaty</h2>
+          <p class="trainer-text">
+            Leading this workshop from first day to final bow, guiding children through voice, movement, script work, stage confidence, and final performance readiness.
+          </p>
+        </div>
+      </div>
+    </section>
 
-      <p class="section-label">Curriculum in a Nutshell</p>
-      <h2 class="section-title">What You’ll Learn (Tap for Details)</h2>
-
-      <section class="phases" aria-label="Camp curriculum phases">
-        <article class="phase" id="phase-1">
-          <button type="button" class="phase-header" aria-expanded="false" aria-controls="detail-1" id="btn-1" onclick="togglePhase(1)">
-            <span class="phase-num">1</span>
-            <div class="phase-title-wrap">
-              <h3 class="phase-title">Find Your Big Voice</h3>
-              <p class="phase-summary">Speak so the whole room hears you—without yelling. Like a speaker in your belly.</p>
-            </div>
-            <span class="phase-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="phase-detail" id="detail-1" role="region" aria-labelledby="btn-1">
-            <div class="phase-detail-inner">
-              <p class="layman">Your voice is like a ball you throw to the back. We practice so it reaches everyone.</p>
-              <h4>What we do</h4>
-              <ul>
-                <li><strong>Belly breathing:</strong> Breathe into your tummy; hand on belly goes up when you breathe in.</li>
-                <li><strong>Warm-up:</strong> Yawn, roll neck and shoulders, stretch jaw. Tight = quieter voice.</li>
-                <li><strong>Rainbow voice:</strong> Voice travels like a rainbow from stage to back wall—start soft, get louder.</li>
-                <li><strong>Aim back:</strong> Aim words to the last row, not just the actor next to you.</li>
-              </ul>
-              <div class="tip">💡 <strong>Kid tip:</strong> Read a line to a teddy on the other side of the room. Can the teddy hear you?</div>
-            </div>
-          </div>
+    <section class="section glass tilt reveal">
+      <p class="section-sub">Curriculum in a nutshell</p>
+      <h2 class="section-title">What you will learn</h2>
+      <div class="phase-grid">
+        <article class="phase-card glass tilt">
+          <div class="phase-id">1</div>
+          <h3>Find Your Big Voice</h3>
+          <p>Speak clearly to the back row without shouting.</p>
+          <ul>
+            <li>Belly breathing and warmups</li>
+            <li>Rainbow projection and clarity drills</li>
+          </ul>
         </article>
-
-        <article class="phase" id="phase-2">
-          <button type="button" class="phase-header" aria-expanded="false" aria-controls="detail-2" id="btn-2" onclick="togglePhase(2)">
-            <span class="phase-num">2</span>
-            <div class="phase-title-wrap">
-              <h3 class="phase-title">Move Like Your Character</h3>
-              <p class="phase-summary">Stand tall, use your body to tell the story. Where you stand = blocking.</p>
-            </div>
-            <span class="phase-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="phase-detail" id="detail-2" role="region" aria-labelledby="btn-2">
-            <div class="phase-detail-inner">
-              <p class="layman">Your body is part of the story. Hero = stand tall. Scared = curl a little. We match body to character.</p>
-              <h4>What we do</h4>
-              <ul>
-                <li><strong>Posture:</strong> Straight but relaxed—spine long, head level.</li>
-                <li><strong>Stage space:</strong> Center, stage left, stage right (actor’s view).</li>
-                <li><strong>Blocking:</strong> Where you stand and when you move—marked in the script.</li>
-                <li><strong>Creative movement:</strong> Move like animals or emotions in games.</li>
-              </ul>
-              <div class="tip">💡 Blocking = choreography for talking. Everyone has a place so we don’t bump and the audience sees everyone.</div>
-            </div>
-          </div>
+        <article class="phase-card glass tilt">
+          <div class="phase-id">2</div>
+          <h3>Move Like Your Character</h3>
+          <p>Use body language, posture, and stage direction with confidence.</p>
+          <ul>
+            <li>Blocking basics</li>
+            <li>Movement and expression exercises</li>
+          </ul>
         </article>
-
-        <article class="phase" id="phase-3">
-          <button type="button" class="phase-header" aria-expanded="false" aria-controls="detail-3" id="btn-3" onclick="togglePhase(3)">
-            <span class="phase-num">3</span>
-            <div class="phase-title-wrap">
-              <h3 class="phase-title">Yes, And… (Improv & Teamwork)</h3>
-              <p class="phase-summary">Say “yes” and add something. No wrong answers—build scenes together.</p>
-            </div>
-            <span class="phase-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="phase-detail" id="detail-3" role="region" aria-labelledby="btn-3">
-            <div class="phase-detail-inner">
-              <p class="layman">Improv = making it up. “Yes!” (accept) + “And…” (add). The story grows.</p>
-              <h4>What we do</h4>
-              <ul>
-                <li><strong>Yes, And in pairs:</strong> “We’re on a spaceship!” “Yes, and the engine is buzzing!” Keep going.</li>
-                <li><strong>Freeze & justify:</strong> Scene until “Freeze!”—new person takes the pose and starts a new scene.</li>
-                <li><strong>Ensemble games:</strong> Pass energy, sounds, or moves around the circle.</li>
-              </ul>
-              <div class="tip">💡 If someone forgets a line in the real show, Yes And helps you keep the story going.</div>
-            </div>
-          </div>
+        <article class="phase-card glass tilt">
+          <div class="phase-id">3</div>
+          <h3>Improv and Teamwork</h3>
+          <p>Build scenes together with Yes, And and quick thinking.</p>
+          <ul>
+            <li>Freeze and justify games</li>
+            <li>Ensemble rhythm activities</li>
+          </ul>
         </article>
-
-        <article class="phase" id="phase-4">
-          <button type="button" class="phase-header" aria-expanded="false" aria-controls="detail-4" id="btn-4" onclick="togglePhase(4)">
-            <span class="phase-num">4</span>
-            <div class="phase-title-wrap">
-              <h3 class="phase-title">Script & Rehearsal</h3>
-              <p class="phase-summary">Get your script, learn your part, run the show until it feels natural.</p>
-            </div>
-            <span class="phase-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="phase-detail" id="detail-4" role="region" aria-labelledby="btn-4">
-            <div class="phase-detail-inner">
-              <p class="layman">Rehearsal = practice with everyone like the real show. We read, assign parts, repeat until we know when to speak, move, and when lights go off (blackout!).</p>
-              <h4>What we do</h4>
-              <ul>
-                <li><strong>Read-through:</strong> Everyone reads the whole play. Learn the story and hard words.</li>
-                <li><strong>Character assignment:</strong> Everyone gets a role or helps with props/costumes/narration.</li>
-                <li><strong>Rehearse in chunks:</strong> One scene at a time, then connect. Build up by repeating.</li>
-                <li><strong>Blackouts:</strong> Practice “Going dark!” so everyone freezes until lights are back.</li>
-              </ul>
-              <div class="tip">💡 Day 1–2: read. Day 3–4: rehearse in groups. Day 5: dress rehearsal, then show!</div>
-            </div>
-          </div>
+        <article class="phase-card glass tilt">
+          <div class="phase-id">4</div>
+          <h3>Script and Rehearsal</h3>
+          <p>Move from idea to script, then script to stage with rehearsal methods.</p>
+          <ul>
+            <li>Theme-based sketch writing</li>
+            <li>Scene runs with notes and refinement</li>
+          </ul>
         </article>
-
-        <article class="phase" id="phase-5">
-          <button type="button" class="phase-header" aria-expanded="false" aria-controls="detail-5" id="btn-5" onclick="togglePhase(5)">
-            <span class="phase-num">5</span>
-            <div class="phase-title-wrap">
-              <h3 class="phase-title">Tech & Dress Rehearsal</h3>
-              <p class="phase-summary">Lights, sound, costumes, props—full run like the real show.</p>
-            </div>
-            <span class="phase-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="phase-detail" id="detail-5" role="region" aria-labelledby="btn-5">
-            <div class="phase-detail-inner">
-              <p class="layman">Tech = lights & sound. Dress = we wear costumes. So nothing surprises us on show day.</p>
-              <h4>What we do</h4>
-              <ul>
-                <li><strong>Light cues:</strong> When lights go up, down, or to spotlight. Run each cue.</li>
-                <li><strong>Sound:</strong> Music, effects, mics—check volume and timing.</li>
-                <li><strong>Costumes & props:</strong> Wear and use everything once.</li>
-                <li><strong>Full run:</strong> Whole show start to finish. “Practice game” before the real game.</li>
-              </ul>
-              <div class="tip">💡 On blackout we call “Going dark!” so everyone stops moving. Safety first.</div>
-            </div>
-          </div>
+        <article class="phase-card glass tilt">
+          <div class="phase-id">5</div>
+          <h3>Tech and Dress</h3>
+          <p>Practice with lights, cues, props, costumes, and pacing.</p>
+          <ul>
+            <li>Cue discipline and transitions</li>
+            <li>Full runs without stopping</li>
+          </ul>
         </article>
-
-        <article class="phase" id="phase-6">
-          <button type="button" class="phase-header" aria-expanded="false" aria-controls="detail-6" id="btn-6" onclick="togglePhase(6)">
-            <span class="phase-num">★</span>
-            <div class="phase-title-wrap">
-              <h3 class="phase-title">Show Time — Your Stage Show</h3>
-              <p class="phase-summary">Lights up, audience in seats. You perform. This is the goal.</p>
-            </div>
-            <span class="phase-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="phase-detail" id="detail-6" role="region" aria-labelledby="btn-6">
-            <div class="phase-detail-inner">
-              <p class="layman">Blackouts, spotlight, big voice, moves, script—all together. You’re performing.</p>
-              <h4>What happens</h4>
-              <ul>
-                <li><strong>Call time:</strong> Arrive for costumes and warm-up.</li>
-                <li><strong>Places:</strong> Everyone to starting position. Blackout, then lights up.</li>
-                <li><strong>Perform:</strong> Opening to closing. If something goes wrong, Yes And—keep going.</li>
-                <li><strong>Curtain call:</strong> Bow together. Your final bow.</li>
-              </ul>
-              <div class="tip">💡 You’ve rehearsed this. Trust it, have fun. You’re a theatre wizard now.</div>
-            </div>
-          </div>
+        <article class="phase-card glass tilt">
+          <div class="phase-id">6</div>
+          <h3>Show Time</h3>
+          <p>Performance day with confidence, teamwork, and stage presence.</p>
+          <ul>
+            <li>Parent showcase</li>
+            <li>Certificate on completion</li>
+          </ul>
         </article>
-      </section>
+      </div>
+    </section>
 
-      <section class="end-goal" aria-label="End goal">
-        <h2>Your End Goal</h2>
-        <p>
-          After 10 weekends, you go from “What’s a blackout?” to stepping on stage in a real show.
-          Big voice, character moves, teamwork, rehearsals—all lead to the moment the lights come up and it’s your turn.
-          <strong>Blackouts with FK</strong> is your path from first day to final bow.
-        </p>
-      </section>
+    <section id="schedule" class="section glass tilt reveal">
+      <div class="schedule-head">
+        <div>
+          <p class="section-sub">7-week weekend plan</p>
+          <h2 class="section-title" style="margin-bottom:0;">Class Schedule</h2>
+          <p class="section-sub" style="margin-top:.35rem;">Excluded weekends: 25–26 Apr and 2–3 May 2026.</p>
+        </div>
+      </div>
 
-      <section class="schedule-strip" aria-label="10-week schedule">
-        <div class="schedule-glass">
-          <h2>10-Week Weekend Schedule</h2>
-          <p class="schedule-meta"><strong>Every weekend · 2 hours per day</strong> (e.g. Saturday &amp; Sunday). Plan for each day below.</p>
+      <div class="disclaimers">
+        <p class="note"><strong>Schedule:</strong> Subject to change without prior notice.</p>
+        <p class="note"><strong>Topics:</strong> For reference only. In the interest of time and the benefit of children, we may add, omit, or skip any item from the given schedule.</p>
+        <p class="note"><strong>Fees:</strong> Fees do not include costume charges.</p>
+      </div>
 
-          <div class="week-tabs-wrap">
-            <div class="week-tabs" role="tablist">
-              <button type="button" class="week-tab active" role="tab" aria-selected="true" data-week="1">W1</button>
-              <button type="button" class="week-tab" role="tab" aria-selected="false" data-week="2">W2</button>
-              <button type="button" class="week-tab" role="tab" aria-selected="false" data-week="3">W3</button>
-              <button type="button" class="week-tab" role="tab" aria-selected="false" data-week="4">W4</button>
-              <button type="button" class="week-tab" role="tab" aria-selected="false" data-week="5">W5</button>
-              <button type="button" class="week-tab" role="tab" aria-selected="false" data-week="6">W6</button>
-              <button type="button" class="week-tab" role="tab" aria-selected="false" data-week="7">W7</button>
-              <button type="button" class="week-tab" role="tab" aria-selected="false" data-week="8">W8</button>
-              <button type="button" class="week-tab" role="tab" aria-selected="false" data-week="9">W9</button>
-              <button type="button" class="week-tab" role="tab" aria-selected="false" data-week="10">W10</button>
-            </div>
+      <div class="tabs" role="tablist" aria-label="Week selector">
+        <button class="tab-btn active" data-week="1" role="tab" aria-selected="true">W1</button>
+        <button class="tab-btn" data-week="2" role="tab" aria-selected="false">W2</button>
+        <button class="tab-btn" data-week="3" role="tab" aria-selected="false">W3</button>
+        <button class="tab-btn" data-week="4" role="tab" aria-selected="false">W4</button>
+        <button class="tab-btn" data-week="5" role="tab" aria-selected="false">W5</button>
+        <button class="tab-btn" data-week="6" role="tab" aria-selected="false">W6</button>
+        <button class="tab-btn" data-week="7" role="tab" aria-selected="false">W7</button>
+      </div>
+
+      <article id="week-1" class="week-panel active">
+        <div class="week-title">Week 1 · 4–5 Apr 2026</div>
+        <div class="days">
+          <div class="day glass tilt">
+            <h4>Day 1 (Sat) — Welcome and Voice</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Icebreakers and games</li>
+              <li>Yes! You Can Act! intro to drama</li>
+              <li><strong>Communication-skill games</strong></li>
+              <li>Blackout basics and voice warmups</li>
+              <li>Belly breathing and projection game</li>
+            </ul>
           </div>
-
-          <div id="week-1" class="week-content active">
-            <div class="day-cards">
-              <div class="day-card sat">
-                <h4>🎤 Day 1 (Sat)</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Welcome &amp; name games</li>
-                  <li>What is a blackout? (lights off = magic pause)</li>
-                  <li>Belly breathing: hand on tummy, breathe in = belly goes up</li>
-                  <li>Voice warm-up: yawn, hum, roll shoulders</li>
-                  <li>Throw-your-voice game: aim words to the back wall</li>
-                </ul>
-              </div>
-              <div class="day-card sun">
-                <h4>🎤 Day 2 (Sun)</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Quick breathing &amp; warm-up recap</li>
-                  <li>Rainbow voice: voice travels like a rainbow across the room</li>
-                  <li>Speak one line to a teddy at the back</li>
-                  <li>Pair practice: say a line, partner repeats from the back</li>
-                  <li>Cool-down: one thing you liked today</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div id="week-2" class="week-content">
-            <div class="day-cards">
-              <div class="day-card sat">
-                <h4>🔊 Day 1</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Belly breathing + full warm-up</li>
-                  <li>Projection: aim to the last row</li>
-                  <li>Read a short poem—first soft, then big</li>
-                  <li>Walk and speak: move while keeping voice strong</li>
-                </ul>
-              </div>
-              <div class="day-card sun">
-                <h4>🔊 Day 2</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Warm-up + rainbow projection</li>
-                  <li>Small stage: deliver one line to the group</li>
-                  <li>Feedback: loud, clear, fun</li>
-                  <li>Take-home: practice one line for next week</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div id="week-3" class="week-content">
-            <div class="day-cards">
-              <div class="day-card sat">
-                <h4>🕺 Day 1</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Voice warm-up</li>
-                  <li>Posture: stand tall, spine long, head level</li>
-                  <li>Stage directions: center, stage left, stage right</li>
-                  <li>Move-like game: hero, scared, proud</li>
-                </ul>
-              </div>
-              <div class="day-card sun">
-                <h4>🕺 Day 2</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Blocking = where you stand and when you move</li>
-                  <li>Simple scene: enter, cross, exit</li>
-                  <li>Creative movement: pass a gesture around the circle</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div id="week-4" class="week-content">
-            <div class="day-cards">
-              <div class="day-card sat">
-                <h4>📍 Day 1</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Full warm-up (voice + body)</li>
-                  <li>Mark the stage on the floor</li>
-                  <li>Blocking a short scene; run twice</li>
-                </ul>
-              </div>
-              <div class="day-card sun">
-                <h4>📍 Day 2</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Choreography of talking: no bumping</li>
-                  <li>Add one emotion to your move</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div id="week-5" class="week-content">
-            <div class="day-cards">
-              <div class="day-card sat">
-                <h4>✨ Day 1</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Improv = making it up as you go</li>
-                  <li>Yes, And rule: accept + add</li>
-                  <li>Pairs: 30-second scene with Yes, And</li>
-                </ul>
-              </div>
-              <div class="day-card sun">
-                <h4>✨ Day 2</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Yes, And in a circle</li>
-                  <li>Freeze &amp; justify: new person takes pose, new scene</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div id="week-6" class="week-content">
-            <div class="day-cards">
-              <div class="day-card sat">
-                <h4>👥 Day 1</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Ensemble games: clap, sound, gesture</li>
-                  <li>Group story: one word each</li>
-                </ul>
-              </div>
-              <div class="day-card sun">
-                <h4>👥 Day 2</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Introduce script for the show</li>
-                  <li>Read-through: whole play out loud</li>
-                  <li>Talk about story and characters</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div id="week-7" class="week-content">
-            <div class="day-cards">
-              <div class="day-card sat">
-                <h4>📜 Day 1</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Character assignment: role or props/costumes/narrator</li>
-                  <li>Read script with roles; highlight your lines</li>
-                </ul>
-              </div>
-              <div class="day-card sun">
-                <h4>📜 Day 2</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Rehearse Act 1: blocking notes; run twice</li>
-                  <li>Where do blackouts go? Mark in script</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div id="week-8" class="week-content">
-            <div class="day-cards">
-              <div class="day-card sat">
-                <h4>🎭 Day 1</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Rehearse Act 2 with blocking</li>
-                  <li>Pacing and expression</li>
-                </ul>
-              </div>
-              <div class="day-card sun">
-                <h4>🎭 Day 2</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Full run: beginning to end</li>
-                  <li>Practice Going dark! on blackouts</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div id="week-9" class="week-content">
-            <div class="day-cards">
-              <div class="day-card sat">
-                <h4>💡 Day 1</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Tech: lights, blackout cues, Going dark! call</li>
-                  <li>Sound and costumes &amp; props run</li>
-                </ul>
-              </div>
-              <div class="day-card sun">
-                <h4>💡 Day 2</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Dress rehearsal: full show, no stopping</li>
-                  <li>Final notes; rest for show day</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div id="week-10" class="week-content">
-            <div class="day-cards">
-              <div class="day-card sat">
-                <h4>🌟 Day 1 — Show Day</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Call time: costumes &amp; warm-up</li>
-                  <li>Places; blackout, then lights up—perform!</li>
-                  <li>Curtain call: bow together</li>
-                </ul>
-              </div>
-              <div class="day-card sun">
-                <h4>🎉 Day 2 — Wrap or 2nd Show</h4>
-                <p class="duration">2 hrs</p>
-                <ul>
-                  <li>Optional 2nd performance or watch recording</li>
-                  <li>Certificates; what next?</li>
-                </ul>
-              </div>
-            </div>
+          <div class="day glass tilt">
+            <h4>Day 2 (Sun) — Projection</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Warmup recap</li>
+              <li>Rainbow voice and back-row targeting</li>
+              <li>Pair line practice and feedback</li>
+              <li>Daily reflection and confidence check</li>
+            </ul>
           </div>
         </div>
-      </section>
+      </article>
 
-      <section class="theatre-img-section" style="margin-top: 2rem;">
-        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&q=80" alt="Theatre performance on stage">
-      </section>
+      <article id="week-2" class="week-panel">
+        <div class="week-title">Week 2 · 11–12 Apr 2026</div>
+        <div class="days">
+          <div class="day glass tilt">
+            <h4>Day 1 — Voice + Character</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Breathing and full warmup</li>
+              <li>Projection to last row</li>
+              <li><strong>Extempore</strong> short unscripted speaking</li>
+              <li>Character exploration and creation</li>
+            </ul>
+          </div>
+          <div class="day glass tilt">
+            <h4>Day 2 — Delivery and Feedback</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Small-stage line delivery</li>
+              <li>Constructive feedback loop</li>
+              <li>At-home line prep for next week</li>
+            </ul>
+          </div>
+        </div>
+      </article>
 
-      <p class="footer-note">Blackouts with FK · Summer Theatre Camp · 10 weeks, weekends, 2 hours per day · For all ages.</p>
-    </div>
-  </div>
+      <article id="week-3" class="week-panel">
+        <div class="week-title">Week 3 · 18–19 Apr 2026</div>
+        <div class="days">
+          <div class="day glass tilt">
+            <h4>Day 1 — Movement + Play Building</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Posture and stage directions</li>
+              <li>Movement expression drills</li>
+              <li>Introduction to making plays</li>
+              <li><strong>Monologue delivery</strong> first steps</li>
+            </ul>
+          </div>
+          <div class="day glass tilt">
+            <h4>Day 2 — Blocking</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Enter, cross, exit practice</li>
+              <li>Gesture circle and timing</li>
+              <li>Spatial awareness and audience visibility</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article id="week-4" class="week-panel">
+        <div class="week-title">Week 4 · 9–10 May 2026 (after excluded 25–26 Apr and 2–3 May)</div>
+        <div class="days">
+          <div class="day glass tilt">
+            <h4>Day 1 — Script and Skit</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Creating a script from chosen theme</li>
+              <li>Writing the final 5–7 min skit</li>
+              <li>Blocking rough draft scenes</li>
+            </ul>
+          </div>
+          <div class="day glass tilt">
+            <h4>Day 2 — Emotion and Refinement</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Emotion layering in movement</li>
+              <li>Scene run with notes and revision</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article id="week-5" class="week-panel">
+        <div class="week-title">Week 5 · 16–17 May 2026</div>
+        <div class="days">
+          <div class="day glass tilt">
+            <h4>Day 1 — Improv and Rehearsal</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Yes, And scene building</li>
+              <li>Pair improv sprints</li>
+              <li><strong>Debating</strong> basics and practice</li>
+              <li>Rehearsal techniques</li>
+            </ul>
+          </div>
+          <div class="day glass tilt">
+            <h4>Day 2 — Strategy</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Freeze and justify drills</li>
+              <li>Rehearsal strategy and role polishing</li>
+              <li>Line confidence runs</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article id="week-6" class="week-panel">
+        <div class="week-title">Week 6 · 23–24 May 2026</div>
+        <div class="days">
+          <div class="day glass tilt">
+            <h4>Day 1 — Full Rehearsal A</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Act 1 rehearsal and blocking fix</li>
+              <li>Blackout cue markings and discipline</li>
+              <li>Role and prop coordination</li>
+            </ul>
+          </div>
+          <div class="day glass tilt">
+            <h4>Day 2 — Full Rehearsal B</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Act 2 pacing and expression</li>
+              <li>Full run beginning to end</li>
+              <li>Final rehearsal prep notes</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article id="week-7" class="week-panel">
+        <div class="week-title">Week 7 · 30–31 May 2026 — Show Week</div>
+        <div class="days">
+          <div class="day glass tilt">
+            <h4>Day 1 — Tech and Dress</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Tech cues and sound checks</li>
+              <li>Costumes and props run</li>
+              <li>Dress rehearsal without stops</li>
+            </ul>
+          </div>
+          <div class="day glass tilt">
+            <h4>Day 2 — Performance + Showcase</h4>
+            <p class="duration">2 hrs</p>
+            <ul>
+              <li>Call time and warmup</li>
+              <li>Parent showcase performance</li>
+              <li>Curtain call and <strong>certificate</strong> on completion</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="contact" class="section glass tilt reveal">
+      <p class="section-sub">Contact</p>
+      <h2 class="section-title">Bodh Career &amp; Coaching @NIBM, Pune</h2>
+      <div class="contact-grid">
+        <p class="contact-line">
+          Website:
+          <a href="https://www.bodhcareer.com/" target="_blank" rel="noopener noreferrer">https://www.bodhcareer.com/</a>
+        </p>
+        <p class="contact-line">
+          Phone:
+          <a href="tel:+919960007933">9960007933</a>
+        </p>
+        <p class="contact-line">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <a href="https://www.google.com/maps/place/BODH+CAREER+AND+COACHING/@18.4723059,73.8970781,17z/data=!3m1!4b1!4m6!3m5!1s0x2a2a33036539c46b:0x1e59bef31edb7717!8m2!3d18.4723008!4d73.8996584!16s%2Fg%2F11yrtnjzwz?entry=ttu" target="_blank" rel="noopener noreferrer">Location</a>
+        </p>
+      </div>
+    </section>
+
+    <p class="footer">Blackouts with FK · Summer Theatre Camp · 7 weeks (14 days) · Weekends · 2 hours/day</p>
+  </main>
 
   <script>
-    function togglePhase(num) {
-      var phase = document.getElementById('phase-' + num);
-      var detail = document.getElementById('detail-' + num);
-      var btn = document.getElementById('btn-' + num);
-      var isOpen = phase.classList.contains('open');
-      if (isOpen) {
-        phase.classList.remove('open');
-        detail.style.maxHeight = null;
-        btn.setAttribute('aria-expanded', 'false');
-      } else {
-        phase.classList.add('open');
-        detail.style.maxHeight = detail.scrollHeight + 'px';
-        btn.setAttribute('aria-expanded', 'true');
-      }
-    }
-
-    window.addEventListener('resize', function() {
-      document.querySelectorAll('.phase.open .phase-detail').forEach(function(el) {
-        el.style.maxHeight = el.scrollHeight + 'px';
-      });
-    });
-
-    // Week tabs
-    document.querySelectorAll('.week-tab').forEach(function(tab) {
-      tab.addEventListener('click', function() {
-        var week = this.getAttribute('data-week');
-        document.querySelectorAll('.week-tab').forEach(function(t) {
-          t.classList.remove('active');
-          t.setAttribute('aria-selected', 'false');
+    (function() {
+      var revealEls = document.querySelectorAll('.reveal');
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+          }
         });
-        this.classList.add('active');
-        this.setAttribute('aria-selected', 'true');
-        document.querySelectorAll('.week-content').forEach(function(c) { c.classList.remove('active'); });
-        document.getElementById('week-' + week).classList.add('active');
+      }, { threshold: 0.16 });
+      revealEls.forEach(function(el) { observer.observe(el); });
+    })();
+
+    (function() {
+      var tabs = document.querySelectorAll('.tab-btn');
+      var panels = document.querySelectorAll('.week-panel');
+      tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+          var week = tab.getAttribute('data-week');
+          tabs.forEach(function(t) {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          panels.forEach(function(p) { p.classList.remove('active'); });
+          var target = document.getElementById('week-' + week);
+          if (target) target.classList.add('active');
+        });
       });
-    });
+    })();
+
+    (function() {
+      var cards = document.querySelectorAll('.tilt');
+      cards.forEach(function(card) {
+        card.addEventListener('mousemove', function(e) {
+          if (window.matchMedia('(max-width: 980px)').matches) return;
+          var rect = card.getBoundingClientRect();
+          var x = e.clientX - rect.left;
+          var y = e.clientY - rect.top;
+          var rx = ((y / rect.height) - 0.5) * -5;
+          var ry = ((x / rect.width) - 0.5) * 6;
+          card.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-2px)';
+        });
+        card.addEventListener('mouseleave', function() {
+          card.style.transform = '';
+        });
+      });
+    })();
   </script>
 </body>
 </html>
